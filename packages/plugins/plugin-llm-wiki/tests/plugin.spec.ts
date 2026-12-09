@@ -759,6 +759,7 @@ describe("LLM Wiki plugin scaffold", () => {
     ]);
     expect(manifest.ui?.slots?.map((slot) => slot.type)).toEqual([
       "sidebar",
+      "appShellOverlay",
       "page",
       "routeSidebar",
     ]);

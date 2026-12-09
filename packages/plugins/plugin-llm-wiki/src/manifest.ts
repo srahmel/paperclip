@@ -81,7 +81,7 @@ Target space: default (slug: default). Paperclip-derived indexing currently writ
 const manifest: PaperclipPluginManifestV1 = {
   id: PLUGIN_ID,
   apiVersion: 1,
-  version: "0.1.0",
+  version: "0.1.1",
   displayName: "LLM Wiki",
   description: "Local-file LLM Wiki plugin for source ingestion, wiki browsing, query, lint, and maintenance workflows.",
   author: "Paperclip",
@@ -120,6 +120,7 @@ const manifest: PaperclipPluginManifestV1 = {
     "plugin.state.read",
     "plugin.state.write",
     "ui.sidebar.register",
+    "ui.action.register",
     "ui.page.register"
   ],
   entrypoints: {
@@ -572,6 +573,12 @@ const manifest: PaperclipPluginManifestV1 = {
         displayName: "Wiki",
         exportName: "SidebarLink",
         order: 35
+      },
+      {
+        type: "appShellOverlay",
+        id: "coordinator-wiki-link",
+        displayName: "Wiki",
+        exportName: "CoordinatorWikiLink"
       },
       {
         type: "page",
