@@ -261,7 +261,6 @@ export const taskStatusVar: Record<string, string> = {
   done: "--status-task-done",
   blocked: "--status-task-blocked",
   cancelled: "--status-task-cancelled",
-  // Covered-blocked: the blocked shape on the in-progress blue (mirrors the icon var).
   in_queue: "--status-task-in_progress",
 };
 export const taskStatusVarDefault = "--status-task-backlog";
@@ -270,8 +269,7 @@ export const taskStatusVarDefault = "--status-task-backlog";
  * Task/issue status → AA-tuned ICON-hue CSS var (PAP-238). Drives the standalone
  * {@link StatusGlyph} colour. Separate from {@link taskStatusVar} (the chip base
  * hue) because a bare glyph next to text needs a stronger hue to clear WCAG 3:1;
- * see the `--status-task-icon-*` block in `index.css`. `in_queue` is the blocked
- * shape recoloured blue, so it maps to its own var.
+ * see the `--status-task-icon-*` block in `index.css`.
  */
 export const taskStatusIconVar: Record<string, string> = {
   idle: "--status-task-icon-backlog",

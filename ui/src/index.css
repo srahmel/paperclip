@@ -364,8 +364,7 @@
      hue to clear 3:1. Where the chip base already passes (blue liveness, red
      blocked, light violet review) the icon var simply re-points at it; the
      gray / amber / green statuses are pinned to the board-approved AA hexes.
-     `in_queue` is the BLOCKED shape recoloured to the in_progress blue
-     (replaces the bespoke teal "covered" state). Light values here; the
+     Light values here; the
      `.dark` block below overrides the hues that need a mode-specific value. */
   --sz-protocol-notice-icon: calc(var(--spacing) * 3.5);
   --status-task-icon-backlog: #52585d;   /* gray darkened — 7.21:1 on paper */
@@ -375,7 +374,7 @@
   --status-task-icon-done: #16a34a;       /* green darkened — clears 3:1 */
   --status-task-icon-blocked: var(--status-task-blocked);         /* #dc2626 both modes */
   --status-task-icon-cancelled: #52585d;
-  --status-task-icon-in_queue: var(--status-task-icon-in_progress); /* blocked shape, same mode-aware blue */
+  --status-task-icon-in_queue: var(--status-task-icon-in_progress);
   /* Inline edit diffs (task chat edit rows and the turn changes card). Line
      tints derive from the status icon hues so both modes stay in step. */
   --diff-add-fg: var(--status-task-icon-done);

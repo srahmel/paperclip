@@ -7,6 +7,7 @@ import {
   CircleDashed,
   CircleDot,
   CircleMinus,
+  Hourglass,
   createLucideIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -21,7 +22,7 @@ import { taskStatusIconVar, taskStatusIconVarDefault } from "../lib/status-color
  *
  *   backlog → circle-dashed · todo → circle · in_progress → animated open circle ·
  *   in_review → circle-dot · done → circle-check · blocked → circle-minus ·
- *   cancelled → ban · monitoring → clock · in_queue → circle-minus (blocked recoloured blue).
+ *   cancelled → ban · monitoring → clock · in_queue → hourglass.
  *
  * The in-progress animation represents task workflow status, independently of
  * run execution. It remains between runs until the task status changes; live
@@ -56,7 +57,6 @@ const TaskProgressSpinner = createLucideIcon("TaskProgressSpinner", [
   ["circle", { cx: "12", cy: "12", r: "10", pathLength: "100", strokeDasharray: "80 20", key: "progress" }],
 ]);
 
-/** Status → Lucide icon. `in_queue` borrows the blocked icon; its colour var resolves to blue. */
 const STATUS_ICON: Record<string, LucideIcon> = {
   idle: Circle,
   backlog: CircleDashed,
@@ -67,7 +67,7 @@ const STATUS_ICON: Record<string, LucideIcon> = {
   done: CircleCheck,
   blocked: CircleMinus,
   cancelled: Ban,
-  in_queue: CircleMinus,
+  in_queue: Hourglass,
 };
 
 /** Unknown statuses fall back to the backlog icon (matches the colour-var fallback). */

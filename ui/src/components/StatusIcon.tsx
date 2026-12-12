@@ -32,7 +32,7 @@ export function getStatusIconLabel(status: string, externalConversationState?: "
  * search, columns, dashboard.
  *
  * A "covered" blocked task (waiting on active work) maps to the `in_queue`
- * glyph — the blocked shape recoloured blue — while the full blocked reason
+ * glyph while the full blocked reason
  * still rides on the accessible label.
  */
 export function StatusIcon({ status, displayStatus: presentationStatus, externalConversationState, blockerAttention, onChange, className, glyphContainerClassName, showLabel, size = "md" }: StatusIconProps) {

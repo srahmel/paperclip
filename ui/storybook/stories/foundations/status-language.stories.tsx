@@ -153,7 +153,7 @@ const coveredBlockedMatrix: CoveredBlockedCell[] = [
     label: "Normal blocked",
     status: "blocked",
     blockerAttention: null,
-    expectedVisual: "solid red ring",
+    expectedVisual: "red circle-minus",
     expectedCopy: "Blocked",
   },
   {
@@ -166,8 +166,8 @@ const coveredBlockedMatrix: CoveredBlockedCell[] = [
       coveredBlockerCount: 1,
       sampleBlockerIdentifier: "PAP-2175",
     }),
-    expectedVisual: "cyan ring",
-    expectedCopy: "Blocked · waiting on active sub-issue PAP-2175",
+    expectedVisual: "blue hourglass",
+    expectedCopy: "Blocked · waiting on active sub-task PAP-2175",
   },
   {
     label: "Covered by N active children",
@@ -178,8 +178,8 @@ const coveredBlockedMatrix: CoveredBlockedCell[] = [
       unresolvedBlockerCount: 3,
       coveredBlockerCount: 3,
     }),
-    expectedVisual: "cyan ring",
-    expectedCopy: "Blocked · waiting on 3 active sub-issues",
+    expectedVisual: "blue hourglass",
+    expectedCopy: "Blocked · waiting on 3 active sub-tasks",
   },
   {
     label: "Covered by active dependency",
@@ -191,7 +191,7 @@ const coveredBlockedMatrix: CoveredBlockedCell[] = [
       coveredBlockerCount: 1,
       sampleBlockerIdentifier: "PAP-1918",
     }),
-    expectedVisual: "cyan ring",
+    expectedVisual: "blue hourglass",
     expectedCopy: "Blocked · covered by active dependency PAP-1918",
   },
   {
@@ -203,7 +203,7 @@ const coveredBlockedMatrix: CoveredBlockedCell[] = [
       unresolvedBlockerCount: 2,
       coveredBlockerCount: 2,
     }),
-    expectedVisual: "cyan ring",
+    expectedVisual: "blue hourglass",
     expectedCopy: "Blocked · covered by 2 active dependencies",
   },
   {
@@ -217,7 +217,7 @@ const coveredBlockedMatrix: CoveredBlockedCell[] = [
       sampleBlockerIdentifier: "PAP-2279",
       sampleStalledBlockerIdentifier: "PAP-2279",
     }),
-    expectedVisual: "amber ring with dot",
+    expectedVisual: "red circle-minus",
     expectedCopy: "Blocked · review stalled on PAP-2279",
   },
   {
@@ -230,7 +230,7 @@ const coveredBlockedMatrix: CoveredBlockedCell[] = [
       stalledBlockerCount: 2,
       sampleStalledBlockerIdentifier: "PAP-2279",
     }),
-    expectedVisual: "amber ring with dot",
+    expectedVisual: "red circle-minus",
     expectedCopy: "Blocked · 2 reviews stalled with no clear next step",
   },
   {
@@ -243,7 +243,7 @@ const coveredBlockedMatrix: CoveredBlockedCell[] = [
       coveredBlockerCount: 1,
       attentionBlockerCount: 1,
     }),
-    expectedVisual: "solid red ring",
+    expectedVisual: "red circle-minus",
     expectedCopy: "Blocked · 2 unresolved blockers need attention",
   },
   {
@@ -256,7 +256,7 @@ const coveredBlockedMatrix: CoveredBlockedCell[] = [
       attentionBlockerCount: 1,
       sampleBlockerIdentifier: "PAP-1042",
     }),
-    expectedVisual: "solid red ring",
+    expectedVisual: "red circle-minus",
     expectedCopy: "Blocked · 1 unresolved blocker needs attention",
   },
   {
@@ -545,9 +545,7 @@ function StatusLanguage() {
             ))}
           </div>
           <p className="mt-3 text-xs text-muted-foreground">
-            Tooltip and aria-label copy begin with "Blocked · " for every cell after the first. Covered cells show a cyan
-            ring with a small dot, stalled-review cells show an amber ring with a centered dot, and the needs-attention
-            cells retain the solid red ring.
+            Covered blocked tasks show a static blue hourglass. Other blocked tasks show a red circle-minus.
           </p>
         </Section>
 
